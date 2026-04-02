@@ -10,16 +10,17 @@ description: >-
 
 # Database — SQLite + Prisma (Node.js / TypeScript)
 
-VibeHarness·프로젝트 룰과 맞출 때: **Node/TypeScript 웹 앱**에서만 이 스킬을 따른다. **Python** 프로젝트는 **SQLAlchemy + SQLite**를 사용한다.
+> **Node/TypeScript web apps only.** Python projects use **SQLAlchemy + SQLite**.
+> Record schema design decisions in `docs/ai-dev/`. Verify stack matches `PROJECT_RULES.md`.
 
-## 초기 설정
+## Initial Setup
 
 ```bash
 npm install prisma @prisma/client
 npx prisma init --datasource-provider sqlite
 ```
 
-## Prisma 클라이언트 (`src/lib/db.ts`)
+## Prisma Client (`src/lib/db.ts`)
 
 ```typescript
 import { PrismaClient } from '@prisma/client'
@@ -28,19 +29,57 @@ export const db = globalForPrisma.prisma || new PrismaClient()
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db
 ```
 
-개발 중 핫 리로드로 인한 클라이언트 중복 생성을 막기 위한 패턴이다. 프로젝트가 `lib/`만 쓰면 경로만 맞춘다.
+Singleton pattern prevents duplicate clients during hot reload.
 
-## 스키마 원칙
+## Schema Principles
 
-- 모든 모델에 `id` (cuid), `createdAt` 필수
-- 수정 가능한 모델에 `updatedAt` 추가
-- 관계는 `@relation`으로 명시
-- 스키마 변경 후: `npx prisma db push`
-- `dev.db`(또는 로컬 SQLite 파일)는 `.gitignore`에 추가
-- 비밀번호는 반드시 **bcrypt** 해싱 후 저장
+- All models: `id` (cuid) + `createdAt` required
+- Editable models: add `updatedAt`
+- Relationships: explicit `@relation`
+- After changes: `npx prisma db push`
+- Add `dev.db` to `.gitignore`
+- Passwords: always **bcrypt** hash
 
-## 적용 시점
+## CRUD Patterns
 
-- `schema.prisma` 추가·수정, 마이그레이션·`db push`가 필요할 때
-- 앱 코드에서 `PrismaClient` / 공용 `db` 모듈을 만들거나 고칠 때
-- SQLite + Prisma 스택이 `PROJECT_RULES.md`에 맞는지 확인할 때
+```typescript
+import { db } from '@/lib/db'
+
+// Create
+const user = await db.user.create({
+  data: { email, name, password: hashedPassword }
+})
+
+// Read
+const posts = await db.post.findMany({
+  include: { author: true },
+  orderBy: { createdAt: 'desc' }
+})
+
+// Update
+await db.post.update({ where: { id }, data: { title } })
+
+// Delete
+await db.post.delete({ where: { id } })
+
+// Pagination
+const posts = await db.post.findMany({ skip: 0, take: 10 })
+```
+
+## Authentication Pattern
+
+```typescript
+import bcrypt from 'bcryptjs'
+
+// Signup
+const hashed = await bcrypt.hash(password, 10)
+await db.user.create({ data: { email, password: hashed } })
+
+// Login
+const user = await db.user.findUnique({ where: { email } })
+if (!user) throw new Error('User not found')
+const valid = await bcrypt.compare(password, user.password)
+if (!valid) throw new Error('Invalid password')
+```
+
+Session: `iron-session` or `jose` (JWT).

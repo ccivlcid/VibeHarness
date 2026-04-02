@@ -1,6 +1,6 @@
 # Web Research — Don't Guess, Search
 
-> This command is part of the VibeHarness framework. Read CLAUDE.md rules first.
+> This command is part of the VibeHarness framework.
 
 **Core principle: Don't guess. If you're not sure, search.**
 

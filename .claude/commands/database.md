@@ -1,7 +1,8 @@
 # Database — SQLite + Prisma
 
-> This command is part of the VibeHarness framework. Read CLAUDE.md rules first.
+> This command is part of the VibeHarness framework.
 > Node.js/TypeScript projects only. For Python projects, use SQLite + SQLAlchemy.
+> Record schema design decisions in `docs/ai-dev/`. Verify stack matches `PROJECT_RULES.md`.
 
 File-based DB that works without any installation, signup, or server setup.
 

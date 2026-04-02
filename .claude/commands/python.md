@@ -1,7 +1,8 @@
 # Python — AI, Data, Automation
 
-> This command is part of the VibeHarness framework. Read CLAUDE.md rules first.
+> This command is part of the VibeHarness framework.
 > Do NOT use for Node.js web projects. Use the frontend command for web apps.
+> Verify stack matches `PROJECT_RULES.md`. Record architecture decisions in `docs/ai-dev/`.
 
 ## Stack by Project Type
 
