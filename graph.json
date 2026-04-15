@@ -1,0 +1,729 @@
+{
+  "version": "1.0",
+  "description": "VibeHarness context graph — AI reads this file to find relevant documents instead of loading everything",
+  "nodes": [
+    {
+      "id": "claude_md",
+      "type": "constitution",
+      "title": "CLAUDE.md",
+      "summary": "Claude Code용 헌법. 9개 핵심 규칙(계획→확인→기술결정→진행관리→시니어개발→에러처리→실행가이드→Git→보안). 타겟 프로젝트에서만 적용, 프레임워크 자체 작업 시 무시",
+      "path": "CLAUDE.md",
+      "tags": ["constitution", "rules", "claude-code"],
+      "entities": ["Rule1-Plan", "Rule2-Confirm", "Rule3-TechDecision", "Rule4-Progress", "Rule5-SeniorDev", "Rule6-ErrorHandle", "Rule7-RunGuide", "Rule8-Git", "Rule9-Security"],
+      "importanceScore": 1.0,
+      "status": "approved"
+    },
+    {
+      "id": "agents_md",
+      "type": "constitution",
+      "title": "AGENTS.md",
+      "summary": "Codex용 헌법. CLAUDE.md와 동일한 9개 규칙. Codex는 docs/skills/를 직접 읽음 (래퍼 없음)",
+      "path": "AGENTS.md",
+      "tags": ["constitution", "rules", "codex"],
+      "entities": ["Rule1-Plan", "Rule2-Confirm", "Rule3-TechDecision", "Rule4-Progress", "Rule5-SeniorDev", "Rule6-ErrorHandle", "Rule7-RunGuide", "Rule8-Git", "Rule9-Security"],
+      "importanceScore": 1.0,
+      "status": "approved"
+    },
+    {
+      "id": "gemini_md",
+      "type": "constitution",
+      "title": "GEMINI.md",
+      "summary": "Gemini CLI / Google Antigravity용 헌법. CLAUDE.md와 동일한 9개 규칙. .agent/skills/ 자동 감지",
+      "path": "GEMINI.md",
+      "tags": ["constitution", "rules", "gemini"],
+      "entities": ["Rule1-Plan", "Rule2-Confirm", "Rule3-TechDecision", "Rule4-Progress", "Rule5-SeniorDev", "Rule6-ErrorHandle", "Rule7-RunGuide", "Rule8-Git", "Rule9-Security"],
+      "importanceScore": 1.0,
+      "status": "approved"
+    },
+    {
+      "id": "skill_readme",
+      "type": "document",
+      "title": "Shared Skills README",
+      "summary": "스킬 계층 구조 설명. docs/skills/가 공유 베이스, .claude/commands/가 Claude 래퍼, .cursor/skills/가 Cursor 래퍼, .agent/skills/가 Agent 래퍼. 스킬 업데이트 시 3곳 동기화 필요",
+      "path": "docs/skills/README.md",
+      "tags": ["skill", "hierarchy", "architecture"],
+      "entities": ["SharedLayer", "ClaudeWrapper", "CursorWrapper", "AgentWrapper"],
+      "importanceScore": 0.85,
+      "status": "approved"
+    },
+    {
+      "id": "skill_frontend",
+      "type": "skill",
+      "title": "Frontend — Next.js + Tailwind + shadcn/ui",
+      "summary": "웹앱 MVP용 프론트엔드 스킬. create-next-app 셋업, src/app 구조, shadcn/ui 우선, 컴포넌트 150줄 제한, 모바일 퍼스트, ESLint 필수. 빌드 순서: Layout→컴포넌트→데이터→상태→반응형→린트",
+      "path": "docs/skills/frontend-nextjs.md",
+      "tags": ["skill", "frontend", "nextjs", "react", "tailwind", "shadcn"],
+      "entities": ["Next.js", "React", "Tailwind", "shadcn/ui", "ESLint", "TypeScript"],
+      "importanceScore": 0.95,
+      "status": "approved"
+    },
+    {
+      "id": "skill_database",
+      "type": "skill",
+      "title": "Database — SQLite + Prisma",
+      "summary": "Node/TypeScript용 로컬 DB 스킬. SQLite 파일 기반(설치 불필요), Prisma Client 패턴, 모든 모델에 id(cuid)+createdAt, bcrypt 비밀번호 해싱, CRUD 패턴, iron-session/JWT 인증",
+      "path": "docs/skills/database-prisma-sqlite.md",
+      "tags": ["skill", "database", "sqlite", "prisma", "auth"],
+      "entities": ["SQLite", "Prisma", "bcrypt", "CRUD", "iron-session", "JWT"],
+      "importanceScore": 0.9,
+      "status": "approved"
+    },
+    {
+      "id": "skill_python",
+      "type": "skill",
+      "title": "Python — AI, Data, Automation",
+      "summary": "Python 스택 스킬. FastAPI(API), Streamlit(데이터), Gradio(인터랙티브), LangChain+ChromaDB(RAG), SQLAlchemy(DB), BeautifulSoup/Playwright(자동화). venv 필수, snake_case, 타입힌트 필수, .env+dotenv",
+      "path": "docs/skills/python-stack.md",
+      "tags": ["skill", "python", "fastapi", "streamlit", "langchain", "rag", "automation"],
+      "entities": ["FastAPI", "Streamlit", "Gradio", "LangChain", "ChromaDB", "SQLAlchemy", "BeautifulSoup", "Playwright"],
+      "importanceScore": 0.9,
+      "status": "approved"
+    },
+    {
+      "id": "skill_ui_design",
+      "type": "skill",
+      "title": "UI Design — Clean MVP Design",
+      "summary": "MVP UI 디자인 스킬. 심플+일관성+모바일퍼스트+넉넉한 간격. shadcn/ui 기본 테마 사용, --primary만 커스텀. 카드 그리드, 폼, 빈 상태, 로딩 패턴. 반응형 브레이크포인트(sm/md/lg/xl)",
+      "path": "docs/skills/ui-design-mvp.md",
+      "tags": ["skill", "ui", "design", "responsive", "shadcn"],
+      "entities": ["shadcn/ui", "Tailwind", "responsive", "mobile-first"],
+      "importanceScore": 0.85,
+      "status": "approved"
+    },
+    {
+      "id": "skill_setup",
+      "type": "skill",
+      "title": "Setup — Dev Environment",
+      "summary": "개발환경 설치 스킬. Node.js(LTS), Python(PATH 체크박스 주의), Git 설치. 터미널 여는 법(Mac: Command+Space, Windows: cmd). 단계별 안내, 복사-붙여넣기 명령어, 성공 확인법",
+      "path": "docs/skills/dev-environment-setup.md",
+      "tags": ["skill", "setup", "nodejs", "python", "git", "terminal"],
+      "entities": ["Node.js", "Python", "Git", "npm", "terminal"],
+      "importanceScore": 0.8,
+      "status": "approved"
+    },
+    {
+      "id": "skill_deploy",
+      "type": "skill",
+      "title": "Deploy — Vercel",
+      "summary": "Vercel 배포 스킬. P0 개발 완료 후에만 사용. npm run build 통과 필수, localhost URL 제거, vercel login→vercel 명령. NEXT_PUBLIC_ 접두사는 브라우저 노출됨 주의. 배포 후 모바일+핵심기능 검증",
+      "path": "docs/skills/deploy-vercel.md",
+      "tags": ["skill", "deploy", "vercel", "production"],
+      "entities": ["Vercel", "Next.js", "HTTPS", "CDN", "environment-variables"],
+      "importanceScore": 0.8,
+      "status": "approved"
+    },
+    {
+      "id": "skill_web_research",
+      "type": "skill",
+      "title": "Web Research — Don't Guess",
+      "summary": "웹 검색 스킬. 계획 단계에서 API/규제 도메인 조사, 개발 중 외부 라이브러리 확인, 디버깅 시 호환성 문제 검색. 결과를 docs/biz/ 또는 docs/ai-dev/에 반영. 잘 알려진 기본 사항은 검색하지 않음",
+      "path": "docs/skills/web-research.md",
+      "tags": ["skill", "research", "search", "api"],
+      "entities": ["WebSearch", "API", "planning"],
+      "importanceScore": 0.75,
+      "status": "approved"
+    },
+    {
+      "id": "skill_web_fetch",
+      "type": "skill",
+      "title": "Web Fetch — Visit URLs Directly",
+      "summary": "URL 직접 방문 스킬. 참고 사이트 분석, API 문서 읽기, 경쟁사 조사에 사용. WebFetch 도구로 페이지 내용 추출. 로그인 필요 페이지/SPA는 제한. Web Research(검색)와 구분: Web Fetch는 알려진 URL 방문",
+      "path": "docs/skills/web-fetch.md",
+      "tags": ["skill", "fetch", "url", "reference"],
+      "entities": ["WebFetch", "URL", "API-docs"],
+      "importanceScore": 0.75,
+      "status": "approved"
+    },
+    {
+      "id": "ref_biz_doc",
+      "type": "template",
+      "title": "Planning Document Template",
+      "summary": "docs/biz/ 기획 문서 템플릿. 포함 항목: Overview, Core Features(사용자 관점, 전문용어 X), Screen Flow, MVP Scope(O/X), Tech Stack, Project Structure, Constraints",
+      "path": "docs/references/biz-doc.md",
+      "tags": ["template", "planning", "biz", "mvp-scope"],
+      "entities": ["docs/biz/", "planning", "screen-flow", "mvp-scope"],
+      "importanceScore": 0.85,
+      "status": "approved"
+    },
+    {
+      "id": "ref_ai_dev_doc",
+      "type": "template",
+      "title": "Technical Decision Document Template",
+      "summary": "docs/ai-dev/ 기술 결정 문서 템플릿. 포함 항목: Decision, Reasoning, Alternatives 비교표, Details. 기술 선택/아키텍처/DB 스키마/API 설계/외부 서비스 연동 시 작성. 단순한 변경은 작성 불필요",
+      "path": "docs/references/ai-dev-doc.md",
+      "tags": ["template", "technical", "decision", "architecture"],
+      "entities": ["docs/ai-dev/", "architecture", "schema", "api-design"],
+      "importanceScore": 0.8,
+      "status": "approved"
+    },
+    {
+      "id": "ref_progress",
+      "type": "template",
+      "title": "Progress.md Template",
+      "summary": "Progress.md 템플릿. 필수 섹션: Project Overview, Current Status(가장 중요), TODO, In Progress, Done, Known Issues(가장 중요). 다음 AI 세션이 이 파일만 읽고 이어갈 수 있어야 함",
+      "path": "docs/references/progress-template.md",
+      "tags": ["template", "progress", "tracking", "session-continuity"],
+      "entities": ["Progress.md", "current-status", "known-issues"],
+      "importanceScore": 0.85,
+      "status": "approved"
+    },
+    {
+      "id": "ref_project_rules",
+      "type": "template",
+      "title": "PROJECT_RULES.md Template",
+      "summary": "PROJECT_RULES.md 템플릿. 포함 항목: Tech Stack(기술+이유), Coding Conventions, Project Structure(디렉토리 트리), Decision History(날짜+결정+이유). 다음 AI 세션의 기술 베이스라인",
+      "path": "docs/references/project-rules-template.md",
+      "tags": ["template", "tech-stack", "conventions", "baseline"],
+      "entities": ["PROJECT_RULES.md", "tech-stack", "conventions"],
+      "importanceScore": 0.85,
+      "status": "approved"
+    },
+    {
+      "id": "ref_code_conventions",
+      "type": "rule",
+      "title": "Code Conventions Reference",
+      "summary": "코드 규칙. 파일 200줄, 함수 30줄, 컴포넌트 150줄 제한. 목적 드러나는 네이밍, 중복 금지, dead code 즉시 삭제, console.log 커밋 금지, any 타입 금지. ESLint 필수(설정 포함). 안티패턴 목록. 완료 후 리뷰 체크리스트",
+      "path": "docs/references/code-conventions.md",
+      "tags": ["rule", "code-quality", "eslint", "naming", "anti-patterns"],
+      "entities": ["ESLint", "size-limits", "naming", "anti-patterns", "review-checklist"],
+      "importanceScore": 0.9,
+      "status": "approved"
+    },
+    {
+      "id": "ref_secure_coding",
+      "type": "rule",
+      "title": "Secure Coding Guide",
+      "summary": "보안 규칙. 입력검증(서버필수), 인증/인가(bcrypt, JWT만료, httpOnly쿠키, 라우트보호), 시크릿(.env+.gitignore), XSS방지(dangerouslySetInnerHTML 금지), CORS제한, 에러처리(내부정보 노출 금지), 의존성 감사, 파일업로드 검증. 스택별 체크시트 포함",
+      "path": "docs/references/secure-coding-guide.md",
+      "tags": ["rule", "security", "auth", "xss", "cors", "input-validation", "secrets"],
+      "entities": ["bcrypt", "JWT", "XSS", "CORS", "SQL-injection", ".env", "npm-audit"],
+      "importanceScore": 0.95,
+      "status": "approved"
+    },
+    {
+      "id": "ref_testing",
+      "type": "rule",
+      "title": "Testing Guide",
+      "summary": "테스팅 규칙. 스택별 전략: Next.js(build→dev→curl), Python/FastAPI(import→uvicorn→docs), Streamlit(import→run). 기능별 테스트 항목. MVP는 수동 테스트 충분. 복잡한 비즈니스 로직/금전/버그 회귀만 자동 테스트. 에러 수정 후 재현→확인→인접 기능 점검",
+      "path": "docs/references/testing-guide.md",
+      "tags": ["rule", "testing", "verification", "manual-testing", "automated-testing"],
+      "entities": ["vitest", "pytest", "build-check", "dev-server", "manual-testing"],
+      "importanceScore": 0.85,
+      "status": "approved"
+    },
+    {
+      "id": "example_chat_app",
+      "type": "example",
+      "title": "Example — Chat App",
+      "summary": "웹 서비스 예시 프로젝트. Next.js 14 + Socket.io + SQLite/Prisma 스택. PROJECT_RULES.md, Progress.md, docs/biz/chat-app-plan.md, docs/ai-dev/architecture.md 포함. 소스코드 없이 문서 산출물만 포함",
+      "path": "examples/chat-app/",
+      "tags": ["example", "web", "chat", "nextjs", "socket"],
+      "entities": ["Next.js", "Socket.io", "SQLite", "Prisma"],
+      "importanceScore": 0.6,
+      "status": "approved"
+    },
+    {
+      "id": "example_ai_chatbot",
+      "type": "example",
+      "title": "Example — AI Chatbot",
+      "summary": "Python AI 예시 프로젝트. Python + FastAPI + LangChain + ChromaDB + Gradio 스택. PROJECT_RULES.md, Progress.md, docs/biz/ai-chatbot-plan.md, docs/ai-dev/architecture.md 포함. 소스코드 없이 문서 산출물만 포함",
+      "path": "examples/ai-chatbot/",
+      "tags": ["example", "ai", "chatbot", "python", "rag"],
+      "entities": ["FastAPI", "LangChain", "ChromaDB", "Gradio"],
+      "importanceScore": 0.6,
+      "status": "approved"
+    },
+    {
+      "id": "skill_mobile",
+      "type": "skill",
+      "title": "Mobile — React Native + Expo",
+      "summary": "모바일 앱 MVP용 스킬. Expo managed workflow, Expo Router(파일 기반 내비게이션), NativeWind(Tailwind for RN), TypeScript. View/Text/Pressable/FlatList 패턴, AsyncStorage, expo-secure-store 인증. 빌드 순서: Layout→Screen→Data→State→ExpoGo테스트",
+      "path": "docs/skills/mobile-react-native.md",
+      "tags": ["skill", "mobile", "react-native", "expo", "nativewind"],
+      "entities": ["React Native", "Expo", "Expo Router", "NativeWind", "TypeScript", "AsyncStorage"],
+      "importanceScore": 0.9,
+      "status": "approved"
+    },
+    {
+      "id": "code_patterns_json",
+      "type": "index",
+      "title": "code-patterns.json",
+      "summary": "코드 레시피 색인. patternHints로 프로젝트 유형→레시피 매칭, keywordMap으로 기능 키워드→레시피 매칭. 구현 시작 전 반드시 읽기",
+      "path": "code-patterns.json",
+      "tags": ["index", "recipes", "patterns", "code"],
+      "entities": ["patternHints", "keywordMap", "recipes"],
+      "importanceScore": 1.0,
+      "status": "approved"
+    },
+    {
+      "id": "recipe_auth",
+      "type": "recipe",
+      "title": "Recipe — Auth Session",
+      "summary": "iron-session+bcrypt 인증 전체 플로우. 회원가입/로그인/로그아웃 API, 세션 설정, 라우트 보호 헬퍼, 폼 컴포넌트. 복사해서 바로 사용 가능",
+      "path": "docs/recipes/auth-session.md",
+      "tags": ["recipe", "auth", "login", "signup", "session", "bcrypt"],
+      "entities": ["iron-session", "bcrypt", "User", "SessionData"],
+      "importanceScore": 0.95,
+      "status": "approved"
+    },
+    {
+      "id": "recipe_crud",
+      "type": "recipe",
+      "title": "Recipe — CRUD API",
+      "summary": "Next.js App Router REST API CRUD. 목록+페이지네이션(GET), 단건(GET), 생성(POST), 수정(PATCH), 삭제(DELETE). 인증+소유권 체크, 입력검증, 일관된 응답 형식",
+      "path": "docs/recipes/crud-api.md",
+      "tags": ["recipe", "api", "crud", "rest", "endpoint"],
+      "entities": ["GET", "POST", "PATCH", "DELETE", "pagination"],
+      "importanceScore": 0.95,
+      "status": "approved"
+    },
+    {
+      "id": "recipe_db",
+      "type": "recipe",
+      "title": "Recipe — DB Schema Patterns",
+      "summary": "Prisma+SQLite 스키마 패턴 모음. User, Post, Comment, Category, Room/Message, Booking, Product/Order. 관계, 인덱스, 마이그레이션 명령어",
+      "path": "docs/recipes/db-schema-patterns.md",
+      "tags": ["recipe", "database", "schema", "prisma", "model"],
+      "entities": ["Prisma", "SQLite", "User", "Post", "Message", "Product"],
+      "importanceScore": 0.95,
+      "status": "approved"
+    },
+    {
+      "id": "recipe_layout",
+      "type": "recipe",
+      "title": "Recipe — Layout & Navigation",
+      "summary": "App Shell 패턴. 루트 레이아웃, 반응형 사이드바, 헤더, 모바일 메뉴, 인증 상태별 레이아웃(공개/보호), 라우트 구조",
+      "path": "docs/recipes/layout-navigation.md",
+      "tags": ["recipe", "layout", "navigation", "sidebar", "responsive"],
+      "entities": ["AppShell", "Sidebar", "Header", "AuthLayout"],
+      "importanceScore": 0.9,
+      "status": "approved"
+    },
+    {
+      "id": "recipe_form",
+      "type": "recipe",
+      "title": "Recipe — Form Validation",
+      "summary": "React Hook Form+Zod 이중 검증. Zod 스키마(공유), 클라이언트 폼 컴포넌트, 서버 safeParse, 에러 표시, 로딩 상태, 토스트",
+      "path": "docs/recipes/form-validation.md",
+      "tags": ["recipe", "form", "validation", "zod", "react-hook-form"],
+      "entities": ["Zod", "ReactHookForm", "zodResolver", "safeParse"],
+      "importanceScore": 0.9,
+      "status": "approved"
+    },
+    {
+      "id": "recipe_error",
+      "type": "recipe",
+      "title": "Recipe — Error Handling",
+      "summary": "API 에러 헬퍼, try-catch 래퍼, 글로벌 error.tsx, 404 페이지, 로딩 상태, 빈 상태 컴포넌트. 사용자에게 친절, 서버에 상세",
+      "path": "docs/recipes/error-handling.md",
+      "tags": ["recipe", "error", "handling", "404", "loading", "empty-state"],
+      "entities": ["apiError", "withErrorHandler", "EmptyState", "Loading"],
+      "importanceScore": 0.85,
+      "status": "approved"
+    },
+    {
+      "id": "recipe_realtime",
+      "type": "recipe",
+      "title": "Recipe — Realtime Socket.io",
+      "summary": "Next.js+Socket.io 실시간 통신. 커스텀 서버, 클라이언트 훅(useSocket, useChat), 방 관리, 메시지 송수신, 타이핑 표시, DB 저장",
+      "path": "docs/recipes/realtime-socket.md",
+      "tags": ["recipe", "realtime", "socket", "chat", "websocket"],
+      "entities": ["Socket.io", "useSocket", "useChat", "Room", "Message"],
+      "importanceScore": 0.9,
+      "status": "approved"
+    },
+    {
+      "id": "recipe_ai_chat",
+      "type": "recipe",
+      "title": "Recipe — AI Chat LangChain",
+      "summary": "Python FastAPI+LangChain RAG 챗봇. 문서 임베딩(ChromaDB), 대화 체인, Gradio UI, API 엔드포인트. 인제스트→체인→서버 전체 플로우",
+      "path": "docs/recipes/ai-chat-langchain.md",
+      "tags": ["recipe", "ai", "chatbot", "rag", "langchain", "python"],
+      "entities": ["LangChain", "ChromaDB", "Gradio", "FastAPI", "RAG"],
+      "importanceScore": 0.9,
+      "status": "approved"
+    },
+    {
+      "id": "recipe_mobile_auth",
+      "type": "recipe",
+      "title": "Recipe — Mobile Auth",
+      "summary": "Expo SecureStore+Token 모바일 인증. AuthContext, 로그인/회원가입 화면, 인증 리다이렉트, authFetch 헬퍼. 복사해서 바로 사용",
+      "path": "docs/recipes/mobile-auth.md",
+      "tags": ["recipe", "mobile", "auth", "expo", "secure-store", "token"],
+      "entities": ["SecureStore", "AuthContext", "authFetch"],
+      "importanceScore": 0.95,
+      "status": "approved"
+    },
+    {
+      "id": "recipe_mobile_nav",
+      "type": "recipe",
+      "title": "Recipe — Mobile Navigation",
+      "summary": "Expo Router 탭+스택 네비게이션. 루트 레이아웃, 인증 그룹, 탭 네비게이터, 중첩 스택, 모달, 동적 라우트, 헤더 커스텀",
+      "path": "docs/recipes/mobile-navigation.md",
+      "tags": ["recipe", "mobile", "navigation", "tab", "stack", "expo-router"],
+      "entities": ["Tabs", "Stack", "useRouter", "useLocalSearchParams"],
+      "importanceScore": 0.9,
+      "status": "approved"
+    },
+    {
+      "id": "recipe_mobile_list",
+      "type": "recipe",
+      "title": "Recipe — Mobile List-Detail",
+      "summary": "FlatList 목록→상세 패턴. useApiList/useApiItem 훅, 풀투리프레시, 로딩/에러/빈상태, 카드 UI, 삭제 Alert, FAB",
+      "path": "docs/recipes/mobile-list-detail.md",
+      "tags": ["recipe", "mobile", "list", "detail", "flatlist", "crud"],
+      "entities": ["FlatList", "useApiList", "useApiItem", "FAB"],
+      "importanceScore": 0.9,
+      "status": "approved"
+    },
+    {
+      "id": "eslint_config",
+      "type": "config",
+      "title": "ESLint Configuration",
+      "summary": "프로젝트 ESLint 설정 파일. @eslint/js recommended + typescript-eslint recommended. 규칙: no-unused-vars(error), no-console(warn), eqeqeq(error), no-eval(error), no-implied-eval(error)",
+      "path": "eslint.config.mjs",
+      "tags": ["config", "eslint", "linting"],
+      "entities": ["ESLint", "TypeScript"],
+      "importanceScore": 0.5,
+      "status": "approved"
+    },
+    {
+      "id": "cursor_rules",
+      "type": "config",
+      "title": "Cursor Rules (.mdc)",
+      "summary": "Cursor IDE용 규칙 파일. CLAUDE.md와 동일한 9개 규칙을 .mdc 형식으로 제공. alwaysApply로 모든 프롬프트에 자동 적용",
+      "path": ".cursor/rules/vibe-harness.mdc",
+      "tags": ["config", "cursor", "rules"],
+      "entities": ["Cursor", "vibe-harness"],
+      "importanceScore": 0.7,
+      "status": "approved"
+    },
+    {
+      "id": "graph_context_guide",
+      "type": "document",
+      "title": "LLM Wiki Graph Context Guide",
+      "summary": "graph.json 기반 컨텍스트 최적화 가이드. 문서 후보 축소→청크 검색→rerank→토큰 예산 관리 파이프라인 설명. Summary First 전략, 노드/엣지 스키마 정의, 비효율적 구조 경고",
+      "path": "llm_wiki_graph_context_guide.md",
+      "tags": ["document", "context", "optimization", "rag", "graph"],
+      "entities": ["graph.json", "chunks", "rerank", "token-budget", "summary-first"],
+      "importanceScore": 0.7,
+      "status": "approved"
+    }
+  ],
+  "edges": [
+    {
+      "source": "claude_md",
+      "target": "agents_md",
+      "type": "mirrors",
+      "weight": 1.0,
+      "reason": "동일한 9개 규칙을 Codex용으로 미러링"
+    },
+    {
+      "source": "claude_md",
+      "target": "gemini_md",
+      "type": "mirrors",
+      "weight": 1.0,
+      "reason": "동일한 9개 규칙을 Gemini용으로 미러링"
+    },
+    {
+      "source": "claude_md",
+      "target": "ref_biz_doc",
+      "type": "references",
+      "weight": 0.9,
+      "reason": "Rule1(Plan Before Code)에서 docs/biz/ 템플릿 참조"
+    },
+    {
+      "source": "claude_md",
+      "target": "ref_ai_dev_doc",
+      "type": "references",
+      "weight": 0.8,
+      "reason": "Rule3(Lock Tech Decisions)에서 docs/ai-dev/ 템플릿 참조"
+    },
+    {
+      "source": "claude_md",
+      "target": "ref_progress",
+      "type": "references",
+      "weight": 0.9,
+      "reason": "Rule4(Track Progress)에서 Progress.md 템플릿 참조"
+    },
+    {
+      "source": "claude_md",
+      "target": "ref_project_rules",
+      "type": "references",
+      "weight": 0.9,
+      "reason": "Rule3(Lock Tech Decisions)에서 PROJECT_RULES.md 템플릿 참조"
+    },
+    {
+      "source": "claude_md",
+      "target": "ref_code_conventions",
+      "type": "references",
+      "weight": 0.85,
+      "reason": "Rule5(Act as Senior Dev)에서 코드 규칙 참조"
+    },
+    {
+      "source": "claude_md",
+      "target": "ref_secure_coding",
+      "type": "references",
+      "weight": 0.9,
+      "reason": "Rule9(Secure Coding)에서 보안 가이드 참조"
+    },
+    {
+      "source": "claude_md",
+      "target": "ref_testing",
+      "type": "references",
+      "weight": 0.8,
+      "reason": "Rule5(Act as Senior Dev)에서 테스팅 가이드 참조"
+    },
+    {
+      "source": "claude_md",
+      "target": "skill_readme",
+      "type": "references",
+      "weight": 0.7,
+      "reason": "Reference docs 목록에서 스킬 맵 참조"
+    },
+    {
+      "source": "skill_readme",
+      "target": "skill_frontend",
+      "type": "parent_child",
+      "weight": 0.9,
+      "reason": "스킬 맵에서 프론트엔드 스킬로 연결"
+    },
+    {
+      "source": "skill_readme",
+      "target": "skill_database",
+      "type": "parent_child",
+      "weight": 0.9,
+      "reason": "스킬 맵에서 데이터베이스 스킬로 연결"
+    },
+    {
+      "source": "skill_readme",
+      "target": "skill_python",
+      "type": "parent_child",
+      "weight": 0.9,
+      "reason": "스킬 맵에서 Python 스킬로 연결"
+    },
+    {
+      "source": "skill_readme",
+      "target": "skill_ui_design",
+      "type": "parent_child",
+      "weight": 0.9,
+      "reason": "스킬 맵에서 UI 디자인 스킬로 연결"
+    },
+    {
+      "source": "skill_readme",
+      "target": "skill_setup",
+      "type": "parent_child",
+      "weight": 0.9,
+      "reason": "스킬 맵에서 셋업 스킬로 연결"
+    },
+    {
+      "source": "skill_readme",
+      "target": "skill_deploy",
+      "type": "parent_child",
+      "weight": 0.9,
+      "reason": "스킬 맵에서 배포 스킬로 연결"
+    },
+    {
+      "source": "skill_readme",
+      "target": "skill_web_research",
+      "type": "parent_child",
+      "weight": 0.9,
+      "reason": "스킬 맵에서 웹 리서치 스킬로 연결"
+    },
+    {
+      "source": "skill_readme",
+      "target": "skill_web_fetch",
+      "type": "parent_child",
+      "weight": 0.9,
+      "reason": "스킬 맵에서 웹 페치 스킬로 연결"
+    },
+    {
+      "source": "skill_frontend",
+      "target": "skill_database",
+      "type": "related",
+      "weight": 0.85,
+      "reason": "Next.js 앱에서 SQLite+Prisma를 데이터 레이어로 함께 사용"
+    },
+    {
+      "source": "skill_frontend",
+      "target": "skill_ui_design",
+      "type": "related",
+      "weight": 0.9,
+      "reason": "프론트엔드 구현 시 UI 디자인 패턴 함께 적용"
+    },
+    {
+      "source": "skill_frontend",
+      "target": "ref_code_conventions",
+      "type": "depends_on",
+      "weight": 0.85,
+      "reason": "프론트엔드 코드 작성 시 코드 규칙 준수 필요"
+    },
+    {
+      "source": "skill_frontend",
+      "target": "eslint_config",
+      "type": "depends_on",
+      "weight": 0.8,
+      "reason": "ESLint 설정을 프론트엔드 프로젝트에 적용"
+    },
+    {
+      "source": "skill_frontend",
+      "target": "skill_deploy",
+      "type": "related",
+      "weight": 0.7,
+      "reason": "Next.js 앱 완성 후 Vercel 배포"
+    },
+    {
+      "source": "skill_database",
+      "target": "ref_secure_coding",
+      "type": "depends_on",
+      "weight": 0.9,
+      "reason": "DB 작업 시 SQL 인젝션 방지, 비밀번호 해싱 등 보안 규칙 필수"
+    },
+    {
+      "source": "skill_python",
+      "target": "ref_secure_coding",
+      "type": "depends_on",
+      "weight": 0.85,
+      "reason": "Python API 개발 시 입력검증, CORS, 시크릿 관리 등 보안 규칙 필수"
+    },
+    {
+      "source": "skill_python",
+      "target": "ref_code_conventions",
+      "type": "depends_on",
+      "weight": 0.8,
+      "reason": "Python 코드 작성 시 파일/함수 크기 제한 등 코드 규칙 준수"
+    },
+    {
+      "source": "ref_biz_doc",
+      "target": "ref_ai_dev_doc",
+      "type": "related",
+      "weight": 0.7,
+      "reason": "기획 문서 작성 후 기술 결정 문서 작성으로 이어짐"
+    },
+    {
+      "source": "ref_biz_doc",
+      "target": "ref_progress",
+      "type": "related",
+      "weight": 0.7,
+      "reason": "기획 확정 후 Progress.md로 진행 추적 시작"
+    },
+    {
+      "source": "ref_project_rules",
+      "target": "ref_ai_dev_doc",
+      "type": "related",
+      "weight": 0.8,
+      "reason": "PROJECT_RULES.md에 요약 기록, 상세 결정은 docs/ai-dev/에 기록"
+    },
+    {
+      "source": "ref_code_conventions",
+      "target": "ref_secure_coding",
+      "type": "related",
+      "weight": 0.75,
+      "reason": "코드 품질 체크리스트에서 보안 가이드 참조"
+    },
+    {
+      "source": "ref_code_conventions",
+      "target": "ref_testing",
+      "type": "related",
+      "weight": 0.7,
+      "reason": "코드 작성 후 테스팅으로 검증"
+    },
+    {
+      "source": "skill_web_research",
+      "target": "skill_web_fetch",
+      "type": "related",
+      "weight": 0.8,
+      "reason": "검색(research)과 URL 방문(fetch)은 보완 관계. 모를 때 검색, 알 때 방문"
+    },
+    {
+      "source": "example_chat_app",
+      "target": "skill_frontend",
+      "type": "implements",
+      "weight": 0.8,
+      "reason": "채팅앱 예시가 Next.js 프론트엔드 스킬을 구현"
+    },
+    {
+      "source": "example_chat_app",
+      "target": "skill_database",
+      "type": "implements",
+      "weight": 0.8,
+      "reason": "채팅앱 예시가 SQLite+Prisma 데이터베이스 스킬을 구현"
+    },
+    {
+      "source": "example_ai_chatbot",
+      "target": "skill_python",
+      "type": "implements",
+      "weight": 0.8,
+      "reason": "AI 챗봇 예시가 Python 스킬을 구현"
+    },
+    {
+      "source": "skill_setup",
+      "target": "skill_frontend",
+      "type": "precedes",
+      "weight": 0.7,
+      "reason": "Node.js 설치가 프론트엔드 개발의 전제조건"
+    },
+    {
+      "source": "skill_setup",
+      "target": "skill_python",
+      "type": "precedes",
+      "weight": 0.7,
+      "reason": "Python 설치가 Python 개발의 전제조건"
+    },
+    {
+      "source": "skill_readme",
+      "target": "skill_mobile",
+      "type": "parent_child",
+      "weight": 0.9,
+      "reason": "스킬 맵에서 모바일 스킬로 연결"
+    },
+    {
+      "source": "skill_mobile",
+      "target": "ref_code_conventions",
+      "type": "depends_on",
+      "weight": 0.85,
+      "reason": "모바일 코드 작성 시 코드 규칙 준수 필요"
+    },
+    {
+      "source": "skill_mobile",
+      "target": "ref_secure_coding",
+      "type": "depends_on",
+      "weight": 0.85,
+      "reason": "모바일 앱에서 토큰 저장, API 통신 시 보안 규칙 필수"
+    },
+    {
+      "source": "skill_setup",
+      "target": "skill_mobile",
+      "type": "precedes",
+      "weight": 0.7,
+      "reason": "Node.js 설치가 React Native/Expo 개발의 전제조건"
+    },
+    {
+      "source": "skill_mobile",
+      "target": "skill_ui_design",
+      "type": "related",
+      "weight": 0.8,
+      "reason": "모바일 UI 구현 시 디자인 패턴 함께 적용"
+    }
+  ],
+  "queryHints": {
+    "planning": ["ref_biz_doc", "ref_ai_dev_doc", "ref_progress", "ref_project_rules", "skill_web_research"],
+    "frontend": ["skill_frontend", "skill_ui_design", "skill_database", "ref_code_conventions", "eslint_config", "code_patterns_json", "recipe_layout", "recipe_form", "recipe_error"],
+    "backend_python": ["skill_python", "ref_secure_coding", "ref_code_conventions", "code_patterns_json", "recipe_ai_chat"],
+    "backend_node": ["skill_frontend", "skill_database", "ref_secure_coding", "ref_code_conventions", "code_patterns_json", "recipe_auth", "recipe_crud", "recipe_db"],
+    "security": ["ref_secure_coding", "skill_database", "ref_code_conventions"],
+    "testing": ["ref_testing", "ref_code_conventions"],
+    "deployment": ["skill_deploy", "ref_testing"],
+    "setup": ["skill_setup"],
+    "research": ["skill_web_research", "skill_web_fetch"],
+    "ui_design": ["skill_ui_design", "skill_frontend"],
+    "mobile": ["skill_mobile", "skill_ui_design", "ref_code_conventions", "ref_secure_coding", "code_patterns_json", "recipe_mobile_auth", "recipe_mobile_nav", "recipe_mobile_list"],
+    "implementation": ["code_patterns_json", "recipe_auth", "recipe_crud", "recipe_db", "recipe_layout", "recipe_form", "recipe_error"],
+    "chat_app": ["code_patterns_json", "recipe_auth", "recipe_crud", "recipe_db", "recipe_layout", "recipe_realtime", "recipe_error"],
+    "ai_project": ["code_patterns_json", "recipe_ai_chat", "skill_python"],
+    "example_web": ["example_chat_app", "skill_frontend", "skill_database"],
+    "example_ai": ["example_ai_chatbot", "skill_python"],
+    "framework_architecture": ["skill_readme", "claude_md", "agents_md", "gemini_md", "cursor_rules"],
+    "context_optimization": ["graph_context_guide"]
+  }
+}

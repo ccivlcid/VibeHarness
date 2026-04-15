@@ -3,34 +3,53 @@ name: dev-environment-setup
 description: >-
   Step-by-step install guidance for Node.js, Python, and Git for beginners.
   Use when the user cannot run npm/python, says they are new, or asks how to
-  install tools. Korean: 설치, 처음이에요, npm 없어요, python 안 돼요.
+  install tools.
 ---
 
-# Setup — 개발 환경 설정
+# Setup — Dev Environment
 
-> CLAUDE.md·프로젝트 룰을 먼저 확인한다.
+> Guide non-developers through installing necessary tools. All instructions must be completable via copy-paste.
 
-## Node.js 설치
+## Node.js Installation
 
-1. https://nodejs.org 접속
-2. 초록색 버튼(LTS) 다운로드
-3. 설치 후 터미널 재시작
+1. Go to https://nodejs.org
+2. Click the green button (LTS) to download
+3. Run the installer
+4. **Close and reopen the terminal after installation**
 
-## Python 설치
+## Python Installation
 
-1. https://www.python.org/downloads/ 접속
-2. 노란색 버튼 다운로드
-3. Windows: "Add Python to PATH" 반드시 체크
-4. 설치 후 터미널 재시작
+1. Go to https://www.python.org/downloads/
+2. Click the yellow "Download Python" button
+3. **Windows: CHECK the "Add Python to PATH" checkbox at the bottom**
+4. Run the installer
+5. **Close and reopen the terminal after installation**
 
-## Git 설치
+## Git Installation
 
-- Mac: `xcode-select --install`
-- Windows: https://git-scm.com 에서 다운로드
+- **Mac**: Run `xcode-select --install` in terminal
+- **Windows**: Download from https://git-scm.com and install
 
-## 원칙
+## How to Open Terminal
 
-- 모든 안내는 번호 순서로
-- 복사-붙여넣기로 완료 가능하게
-- 한 번에 하나만 설치
-- 설치 후 터미널 재시작 안내 필수
+- **Mac**: Press Command + Space, type "Terminal", click the app
+- **Windows**: Press the Windows key, type "cmd" or "Command Prompt", click it
+
+## Verify Installation
+
+After installing a tool, always run the verification command:
+```bash
+node --version    # Node.js
+python --version  # Python
+git --version     # Git
+```
+
+If a version number appears, it worked.
+
+## Guidance Principles
+
+- List every step with numbers (1, 2, 3...)
+- Provide commands that can be completed via copy-paste
+- Tell them what to expect ("if you see a number, it worked")
+- Install one tool at a time
+- Always remind to close and reopen the terminal after installation

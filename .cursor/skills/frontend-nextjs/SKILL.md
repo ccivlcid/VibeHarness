@@ -4,14 +4,15 @@ description: >-
   Next.js App Router + TypeScript + Tailwind + shadcn/ui setup, folder layout,
   and patterns (component size, mobile-first, Zustand when needed). Use for
   web app/service projects using Next.js — not for Python-only stacks.
-  Trigger: .tsx/.ts, next.config, new web UI. Korean: Next.js, 프론트, shadcn.
+  Trigger: .tsx/.ts, next.config, new web UI.
 ---
 
 # Frontend — Next.js + Tailwind + shadcn/ui
 
-> CLAUDE.md·프로젝트 룰을 먼저 확인한다. **웹 서비스/앱** 전용. Python-only 프로젝트에는 적용하지 않는다.
+> **Web app/service only.** Do not apply to Python-only projects.
+> Verify stack matches `PROJECT_RULES.md`. Record architecture decisions in `docs/ai-dev/`.
 
-## 프로젝트 초기 설정
+## Initial Setup
 
 ```bash
 npx create-next-app@latest my-app --typescript --tailwind --eslint --app --src-dir
@@ -20,21 +21,64 @@ npx shadcn@latest init
 npx shadcn@latest add button card input dialog toast
 ```
 
-## 디렉토리 구조
+## Directory Structure
 
 ```
 src/
-├── app/              # 페이지 + API 라우트
+├── app/
+│   ├── layout.tsx          # Root layout
+│   ├── page.tsx            # Home page
+│   ├── globals.css         # Tailwind + custom styles
+│   └── {feature}/
+│       └── page.tsx        # Feature pages
 ├── components/
-│   ├── ui/           # shadcn/ui (자동 생성)
-│   └── {feature}/    # 기능별 컴포넌트
-├── lib/              # 유틸리티
-└── types/            # 공유 타입
+│   ├── ui/                 # shadcn/ui (auto-generated)
+│   └── {feature}/          # Feature-specific components
+├── lib/
+│   └── utils.ts            # Utilities (cn function, etc.)
+└── types/
+    └── index.ts            # Shared types
 ```
 
-## 핵심 패턴
+## Key Patterns
 
-- 한 컴포넌트 150줄 이하. 넘으면 분리
-- shadcn/ui 컴포넌트를 먼저 찾고, 없으면 직접 만들기
-- 모바일 퍼스트: 기본 스타일은 모바일, `md:` `lg:`로 확장
-- 상태 관리: useState 우선, 복잡하면 Zustand
+- One component = max 150 lines. Split if exceeded
+- Check shadcn/ui first, build custom only if needed
+- Props: define with TypeScript interfaces
+- State: useState first, Zustand if complex
+- **HTTP requests: use built-in `fetch` only. Do NOT install Axios**
+
+## Tailwind Patterns
+
+```tsx
+// Responsive
+<div className="px-4 md:px-8 lg:px-16">
+  <h1 className="text-2xl md:text-4xl font-bold">Title</h1>
+</div>
+
+// Dark mode
+<div className="bg-white dark:bg-gray-900">
+
+// Card grid
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  {items.map(item => <Card key={item.id}>...</Card>)}
+</div>
+```
+
+## ESLint
+
+Next.js includes ESLint by default. After each feature:
+
+```bash
+npx eslint .
+```
+
+Fix all errors before committing. Never use `// eslint-disable` without a documented reason.
+
+## Building Pages
+
+1. Create `src/app/{path}/page.tsx`
+2. Install needed shadcn/ui components
+3. Build in order: layout -> components -> data connection
+4. Mobile first, expand with `md:` `lg:` prefixes
+5. ESLint pass (`npx eslint .` — zero errors)

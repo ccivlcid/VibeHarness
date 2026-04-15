@@ -1,6 +1,7 @@
 # Frontend — Next.js + Tailwind + shadcn/ui
 
-> This command is part of the VibeHarness framework. Read CLAUDE.md rules first.
+> This command is part of the VibeHarness framework.
+> Verify stack matches `PROJECT_RULES.md`. Record architecture decisions in `docs/ai-dev/`.
 
 Frontend stack for building non-developer MVPs fast and clean. Web app projects only.
 
@@ -49,6 +50,7 @@ src/
 - Check shadcn/ui first, build custom only if needed
 - Define props with TypeScript interfaces
 - State management: useState/useReducer first, Zustand if complex
+- **HTTP requests: use built-in `fetch` only. Do NOT install Axios**
 
 ## Tailwind Patterns
 

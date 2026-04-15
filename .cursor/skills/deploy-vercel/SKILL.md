@@ -4,21 +4,21 @@ description: >-
   Deploys Next.js/web MVPs to Vercel (build check, env vars, vercel CLI).
   Use only after P0 features are done and tests pass — never during active
   development. Trigger when the user wants to go live, asks to put the app
-  online, or confirms after "ready to publish?" Korean: 배포, Vercel, 인터넷에 올리기.
+  online, or confirms after "ready to publish?"
 ---
 
-# Deploy — Vercel 무료 배포
+# Deploy — Free Vercel Deployment
 
-> CLAUDE.md·프로젝트 룰을 먼저 확인한다.
-> **개발 완료 후에만 사용.** 개발 중 배포 언급은 하지 않는다.
+> **Use only after development is complete.** Do not mention deployment during active development.
+> Update `PROJECT_RULES.md` deployment field after deploying. Update `Progress.md` status.
 
-## 배포 전 체크리스트
+## Pre-Deploy Checklist
 
-1. `npm run build` 에러 없이 통과
-2. 환경 변수에 `localhost` URL 없는지 확인
-3. `.env.local` 값들을 Vercel 대시보드에 설정
+1. `npm run build` passes with no errors
+2. No `localhost` URLs in environment variables
+3. `.env.local` values are set in the Vercel dashboard
 
-## 배포 방법
+## How to Deploy
 
 ```bash
 npm i -g vercel
@@ -26,9 +26,9 @@ vercel login
 vercel
 ```
 
-## 비개발자 안내
+## Guiding Non-Developers
 
-배포 완료 시:
+After deployment is complete:
 
-- "여기 주소로 들어가면 볼 수 있어요: https://xxx.vercel.app"
-- "휴대폰에서도 같은 주소로 볼 수 있어요"
+- "You can view it at this address: https://xxx.vercel.app"
+- "You can also open the same address on your phone"

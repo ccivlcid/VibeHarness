@@ -1,6 +1,7 @@
 # UI Design — Clean MVP Design
 
-> This command is part of the VibeHarness framework. Read CLAUDE.md rules first.
+> This command is part of the VibeHarness framework.
+> Check `docs/biz/` for screen flow before designing. Update `Progress.md` after UI completion.
 
 Design guide for making non-developer MVPs look professional.
 

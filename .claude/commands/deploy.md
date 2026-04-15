@@ -1,8 +1,8 @@
 # Deploy — Free Vercel Deployment
 
-> This command is part of the VibeHarness framework. Read CLAUDE.md rules first.
-
+> This command is part of the VibeHarness framework.
 > **Use this command only after development is complete.** Never mention deployment during development.
+> Update `PROJECT_RULES.md` deployment field after deploying. Update `Progress.md` status.
 > When all P0 features are done and tested, guide the user:
 > "Everything is ready! Want to put it on the internet so others can see it?"
 

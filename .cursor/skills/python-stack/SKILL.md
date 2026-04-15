@@ -4,33 +4,93 @@ description: >-
   Python stacks for FastAPI, Streamlit, Gradio, LangChain, scraping
   (BeautifulSoup/Playwright), typed code and venv/requirements. Use for
   AI/RAG, data apps, API servers, automation — not for Node.js web MVPs.
-  Trigger: .py, requirements.txt. Korean: 파이썬, FastAPI, Streamlit.
+  Trigger: .py, requirements.txt.
 ---
 
-# Python — AI, 데이터, 자동화
+# Python — AI, Data, Automation
 
-> CLAUDE.md·프로젝트 룰을 먼저 확인한다. **Node.js 웹 전용 프로젝트**에는 적용하지 않는다.
+> **Do not apply to Node.js web-only projects.**
+> Verify stack matches `PROJECT_RULES.md`. Record architecture decisions in `docs/ai-dev/`.
 
-## 프로젝트 유형별 스택
+## Stack by Project Type
 
-| 유형 | 스택 |
-|------|------|
-| AI/RAG/챗봇 | FastAPI + LangChain + ChromaDB |
-| 데이터 분석 | Streamlit + Pandas + Plotly |
-| API 서버 | FastAPI + SQLAlchemy |
-| 자동화/스크래핑 | BeautifulSoup/Playwright |
+| Type | Stack | Install |
+|------|-------|---------|
+| AI/RAG/Chatbot | FastAPI + LangChain + ChromaDB | `pip install fastapi uvicorn langchain openai chromadb` |
+| Data analysis | Streamlit + Pandas + Plotly | `pip install streamlit pandas plotly` |
+| API server | FastAPI + SQLAlchemy | `pip install fastapi uvicorn sqlalchemy` |
+| Automation | BeautifulSoup/Playwright | `pip install beautifulsoup4 requests playwright` |
 
-## 초기 설정
+## Initial Setup
 
 ```bash
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+
+# Mac/Linux:
+source venv/bin/activate
+# Windows:
+venv\Scripts\activate
+
 pip install -r requirements.txt
 ```
 
-## 코드 컨벤션
+Always provide the correct activation command for the user's OS.
 
-- snake_case (함수, 변수), PascalCase (클래스)
-- 타입 힌트 필수: `def get_user(user_id: str) -> User:`
-- 환경 변수: `.env` + `python-dotenv`
-- requirements.txt에 버전 명시
+## FastAPI Pattern
+
+```python
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+
+app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+@app.get("/api/hello")
+async def hello():
+    return {"message": "Hello!"}
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
+```
+
+## Streamlit Pattern
+
+```python
+import streamlit as st
+import pandas as pd
+
+st.title("Dashboard")
+uploaded = st.file_uploader("Upload CSV", type="csv")
+if uploaded:
+    df = pd.read_csv(uploaded)
+    st.dataframe(df)
+    st.bar_chart(df)
+```
+
+## SQLite + SQLAlchemy
+
+```python
+from sqlalchemy import create_engine, Column, String, DateTime
+from sqlalchemy.orm import declarative_base, sessionmaker
+
+engine = create_engine("sqlite:///dev.db")
+Base = declarative_base()
+SessionLocal = sessionmaker(bind=engine)
+```
+
+## Environment Variables
+
+```python
+from dotenv import load_dotenv
+import os
+load_dotenv()
+api_key = os.getenv("OPENAI_API_KEY")
+```
+
+## Code Conventions
+
+- snake_case (functions, variables), PascalCase (classes)
+- Type hints required: `def get_user(user_id: str) -> User:`
+- f-strings: `f"Hello {name}"`
+- Pin versions in requirements.txt

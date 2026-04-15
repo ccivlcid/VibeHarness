@@ -1,6 +1,6 @@
 # Setup — Dev Environment
 
-> This command is part of the VibeHarness framework. Read CLAUDE.md rules first.
+> This command is part of the VibeHarness framework.
 
 Guide non-developers through installing necessary tools. All instructions must be completable via copy-paste.
 
